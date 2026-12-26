@@ -21,8 +21,8 @@
 <h2 style="margin-top:18px">Categorías</h2><div class="fields"><div class="field"><label>Nombre</label><input id="catName" maxlength="55" placeholder="Ej. Aplicaciones"></div><div class="field"><label>Dentro de (opcional)</label><select id="catParent"><option value="">Categoría principal (sin padre)</option></select></div><div class="field"><label>Logo (opcional)</label><input id="catImage" type="file" accept="image/png,image/jpeg,image/webp"></div><div class="field" style="align-self:end"><button class="primary" id="addCat">＋ Crear categoría</button></div></div><div id="catList" class="list"></div>
 <hr style="border:0;border-top:1px solid var(--line);margin:20px 0"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><div><h2>Elementos y descargas</h2><p class="sub">Agregá un PKG instalable o un enlace directo.</p></div><button class="mini" id="clearItem">Limpiar</button></div>
 <div class="fields"><div class="field"><label>Nombre del elemento *</label><input id="itemName" maxlength="70" placeholder="Nombre que aparecerá en la PS3"></div><div class="field"><label>Categoría *</label><select id="itemCat"><option value="">Creá una categoría primero</option></select></div><div class="field"><label>Tipo de contenido</label><select id="itemType"><option value="pkg">PKG instalable</option><option value="link">Enlace directo (abre URL)</option></select></div><div class="field"><label>URL directa *</label><input id="itemUrl" type="url" placeholder="https://servidor/archivo.pkg"></div><div class="field" id="contentIdField"><label>Content ID del PKG *</label><input id="contentId" maxlength="48" placeholder="Se puede leer al importar el PKG"></div><div class="field"><label>Importar PKG desde la PC (opcional)</label><input id="pkgFile" type="file" accept=".pkg,application/octet-stream"><span class="hint">Lee el Content ID cuando está disponible. Para descargarlo en la PS3 también necesitás una URL directa pública.</span><span class="hint" id="pkgStatus">Ningún archivo importado.</span></div><div class="field"><label>Imagen del elemento (opcional)</label><input id="itemImage" type="file" accept="image/png,image/jpeg,image/webp"></div><div class="field"><label>Imagen por URL (opcional)</label><input id="itemImageUrl" type="url" placeholder="https://.../imagen.png"></div><div class="field full"><label>Descripción (opcional)</label><textarea id="itemInfo" maxlength="180" placeholder="Descripción breve"></textarea></div></div><div class="actions"><button class="primary" id="saveItem">＋ Agregar elemento</button></div><div id="itemList" class="list"></div><div class="actions"><button id="back1">← Volver</button><button class="primary" id="next3">Continuar a exportar →</button></div></section>
-<section class="panel view hidden" id="step3"><div class="kicker">Paso 3</div><h2>Exportar tu tienda</h2><div id="summary" class="notice good">Generando resumen…</div><div class="notice warn"><b>Importante:</b> esta versión genera XML y recursos dentro de un ZIP. Todavía no compila un PKG instalable. No renombres el ZIP a .pkg. La creación de un PKG real requiere un empaquetador compatible y una estructura de instalación probada.</div><div class="actions"><button id="back2">← Volver a editar</button><button class="primary" id="zipBtn">↓ Descargar tienda (.ZIP)</button><button id="catXmlBtn">Descargar category_game.xml</button><button id="storeXmlBtn">Descargar store.xml</button></div><p id="exportStatus" class="hint"></p></section>
-</main><aside class="side"><div class="sidecard"><h3>Vista previa del proyecto</h3><div class="preview"><div class="logo" id="logoPreview">PS3</div><div><b id="previewName">Mi PS3 Store</b><p id="previewCounts">0 categorías · 0 elementos</p></div></div></div><div class="sidecard"><h3>Automático</h3><p>IDs, carpetas, rutas, XML, integración XMB, validación básica y ZIP se generan según las categorías y elementos que crees.</p></div><div class="sidecard"><h3>Descargas</h3><p>Un PKG necesita URL directa y Content ID real. Un enlace directo abre la dirección configurada. Usá contenido propio, homebrew o archivos que tengas permiso para distribuir.</p></div></aside></div><div class="footer">PS3 STORE MAKER · Los datos se procesan localmente en tu navegador.</div></div>
+<section class="panel view hidden" id="step3"><div class="kicker">Paso 3</div><h2>Exportar tu tienda</h2><div id="summary" class="notice good">Generando resumen…</div><div class="notice good"><b>Preparado para compilar un PKG real:</b> el ZIP incluye los recursos de la tienda, una carpeta de instalación limitada a <code>/dev_hdd0/game/ID_DE_TIENDA/</code> y el script <code>Build-PKG.ps1</code>. La compilación se hace en Windows con PkgMaker.</div><div class="notice warn"><b>Importante:</b> el PKG instala solamente los archivos de la tienda en <code>dev_hdd0</code>. No modifica <code>dev_flash</code> ni instala automáticamente <code>category_game.xml</code>. El instalador sobrescribe archivos que tengan el mismo nombre y no trae desinstalador.</div><p class="hint">Herramienta necesaria: <a href="https://github.com/Rast1234/ToolStation/releases/latest" target="_blank" rel="noopener noreferrer">ToolStation PkgMaker (descargar versión de Windows)</a>.</p><div class="notice">Después de extraer el ZIP, colocá el ejecutable de PkgMaker en esa misma carpeta y renombralo <code>PkgMaker.exe</code>. Ejecutá <code>Build-PKG.ps1</code> desde PowerShell. El PKG resultante aparecerá en la carpeta del proyecto.</div><div class="actions"><button id="back2">← Volver a editar</button><button class="primary" id="zipBtn">↓ Descargar paquete para PKG (.ZIP)</button><button id="catXmlBtn">Descargar category_game.xml</button><button id="storeXmlBtn">Descargar store.xml</button></div><p id="exportStatus" class="hint"></p></section>
+</main><aside class="side"><div class="sidecard"><h3>Vista previa del proyecto</h3><div class="preview"><div class="logo" id="logoPreview">PS3</div><div><b id="previewName">Mi PS3 Store</b><p id="previewCounts">0 categorías · 0 elementos</p></div></div></div><div class="sidecard"><h3>Automático</h3><p>IDs, carpetas, rutas, XML, integración XMB, payload para PKG y script de compilación se generan según tu tienda.</p></div><div class="sidecard"><h3>Descargas</h3><p>Un PKG necesita URL directa y Content ID real. Un enlace directo abre la dirección configurada. Usá contenido propio, homebrew o archivos que tengas permiso para distribuir.</p></div></aside></div><div class="footer">PS3 STORE MAKER · Los datos se procesan localmente en tu navegador.</div></div>
 <script>
 (function(){
 'use strict';
@@ -81,13 +81,81 @@ function patchCategoryXml(){let {doc,root,items}=parseXml(state.originalXml);let
 function renderSummary(){$('summary').textContent='Tienda: '+state.name+'\nCategorías: '+state.categories.length+'\nElementos: '+state.items.length+' ('+state.items.filter(i=>i.type==='pkg').length+' PKG, '+state.items.filter(i=>i.type==='link').length+' enlaces)\nRuta: '+base()+'\nXML de integración: category_game.xml\nXML de contenido: store.xml'}
 function download(name,data,type){let u=URL.createObjectURL(new Blob([data],{type:type||'application/octet-stream'})),a=document.createElement('a');a.href=u;a.download=name;a.click();URL.revokeObjectURL(u)}
 function addImage(zip,path,data){if(data&&data.startsWith('data:'))zip.file(path,data.split(',')[1],{base64:true})}
-function makeInstall(){return 'PS3 STORE MAKER\n\nCopiá la carpeta dev_hdd0 a la raíz de un medio o transferila a la consola conservando las rutas.\nLa tienda usa: '+base()+'store.xml\n\nHacé siempre una copia de seguridad de category_game.xml antes de reemplazarlo.\nEste ZIP contiene XML y recursos; NO es un PKG instalable. La compatibilidad XMB debe probarse en tu firmware antes de usarlo.\n\nLos enlaces PKG necesitan URL directa y Content ID correcto. Los enlaces web abren la URL configurada.\n'}
+function makeBuildScript(){
+const id=state.key;
+return [
+"# PS3 STORE MAKER - compilador local para Windows",
+"$ErrorActionPreference = 'Stop'",
+"$root = Split-Path -Parent $MyInvocation.MyCommand.Path",
+"$payload = Join-Path $root 'store-payload'",
+"$maker = Join-Path $root 'PkgMaker.exe'",
+"$id = '"+id+"'",
+"if ($id -notmatch '^[A-Z0-9]{4,9}$') { throw 'El ID de tienda no es válido.' }",
+"if (-not (Test-Path -LiteralPath $payload -PathType Container)) { throw 'No se encontró la carpeta store-payload.' }",
+"$top = @(Get-ChildItem -LiteralPath $payload -Force)",
+"if ($top.Count -ne 1 -or $top[0].Name -ne 'dev_hdd0' -or -not $top[0].PSIsContainer) { throw 'Por seguridad, el payload debe contener únicamente la carpeta dev_hdd0.' }",
+"$gameRoot = Join-Path $payload 'dev_hdd0\\game'",
+"$storeDir = Join-Path $gameRoot $id",
+"if (-not (Test-Path -LiteralPath $storeDir -PathType Container)) { throw 'No se encontró la carpeta de instalación esperada.' }",
+"$gameDirs = @(Get-ChildItem -LiteralPath $gameRoot -Directory -Force)",
+"if ($gameDirs.Count -ne 1 -or $gameDirs[0].Name -ne $id) { throw 'El payload contiene destinos adicionales. Se canceló la compilación.' }",
+"$reparse = @(Get-ChildItem -LiteralPath $payload -Recurse -Force | Where-Object { ($_.Attributes -band [IO.FileAttributes]::ReparsePoint) -ne 0 })",
+"if ($reparse.Count -gt 0) { throw 'El payload contiene enlaces o puntos de montaje. Se canceló la compilación.' }",
+"if (-not (Test-Path -LiteralPath (Join-Path $storeDir 'USRDIR\\store.xml') -PathType Leaf)) { throw 'Falta USRDIR\\store.xml.' }",
+"if (-not (Test-Path -LiteralPath $maker -PathType Leaf)) { Write-Host 'Falta PkgMaker.exe. Descargá la versión de Windows desde:' -ForegroundColor Yellow; Write-Host 'https://github.com/Rast1234/ToolStation/releases/latest'; Start-Process 'https://github.com/Rast1234/ToolStation/releases/latest'; throw 'Colocá PkgMaker.exe junto a este script y volvé a ejecutarlo.' }",
+"$out = Join-Path $root 'out'",
+"New-Item -ItemType Directory -Path $out -Force | Out-Null",
+"$pkgName = 'PS3STORE_' + $id",
+"$expectedPkg = Join-Path $out ($pkgName + '.pkg')",
+"if (Test-Path -LiteralPath $expectedPkg) { Remove-Item -LiteralPath $expectedPkg -Force }",
+"Write-Host 'Compilando PKG. No cierres esta ventana...' -ForegroundColor Cyan",
+"Push-Location $root",
+"try { & $maker 'installer' '-i' $payload '-n' $pkgName; $exitCode = $LASTEXITCODE } finally { Pop-Location }",
+"if ($exitCode -ne 0) { throw ('PkgMaker terminó con código ' + $exitCode + '.') }",
+"$pkgPath = $expectedPkg",
+"if (-not (Test-Path -LiteralPath $pkgPath -PathType Leaf)) { $found = @(Get-ChildItem -LiteralPath $out -Filter '*.pkg' -File -Recurse); if ($found.Count -eq 1) { $pkgPath = $found[0].FullName } else { throw 'No se encontró un único PKG de salida dentro de la carpeta out.' } }",
+"$stream = [System.IO.File]::OpenRead($pkgPath)",
+"try { $magic = New-Object byte[] 4; $read = $stream.Read($magic,0,4) } finally { $stream.Dispose() }",
+"if ($read -ne 4 -or [System.BitConverter]::ToString($magic) -ne '7F-50-4B-47') { throw 'El archivo generado no tiene la cabecera PKG esperada.' }",
+"$finalPkg = Join-Path $root ('PS3-STORE-' + $id + '.pkg')",
+"Copy-Item -LiteralPath $pkgPath -Destination $finalPkg -Force",
+"Write-Host ''",
+"Write-Host ('PKG generado: ' + $finalPkg) -ForegroundColor Green",
+"Write-Host ('Destino de instalación: /dev_hdd0/game/' + $id + '/')",
+"Write-Host 'category_game.xml queda separado y debe respaldarse e integrarse manualmente.'",
+"Write-Host 'El instalador sobrescribe archivos del mismo nombre y no elimina archivos antiguos.'",
+"Read-Host 'Presioná Enter para cerrar' | Out-Null"
+].join("\r\n");
+}
+function makeInstall(){return [
+'PS3 STORE MAKER',
+'',
+'ARCHIVOS',
+'- category_game.xml: integración XMB generada; no se instala mediante el PKG.',
+'- backup/category_game.original.xml: copia del XML original importado.',
+'- store-payload/dev_hdd0/game/'+state.key+'/: recursos que recibirá la PS3.',
+'- Build-PKG.ps1: script para compilar un PKG real en Windows.',
+'',
+'COMPILAR EL PKG EN WINDOWS',
+'1. Extraé todo el ZIP en una carpeta.',
+'2. Descargá ToolStation PkgMaker para Windows desde https://github.com/Rast1234/ToolStation/releases/latest.',
+'3. Colocá el ejecutable en esta misma carpeta y renombralo PkgMaker.exe.',
+'4. Abrí PowerShell en esta carpeta y ejecutá: powershell -NoProfile -ExecutionPolicy Bypass -File .\\Build-PKG.ps1',
+'5. El archivo PS3-STORE-'+state.key+'.pkg se generará junto al script.',
+'',
+'INSTALACIÓN Y PRECAUCIONES',
+'El PKG contiene únicamente archivos destinados a /dev_hdd0/game/'+state.key+'/; no contiene instrucciones para escribir en dev_flash. Instalalo desde el administrador de paquetes con HEN activado. El instalador sobrescribe archivos con el mismo nombre, no elimina archivos anteriores y no crea una entrada propia en el XMB.',
+'',
+'category_game.xml se mantiene separado. Antes de integrarlo, conservá una copia de seguridad del original. No lo incluyas en el payload del PKG.',
+'',
+'Usá solamente recursos propios, homebrew o archivos que tengas permiso para distribuir.'
+].join("\n")}
 $('next2').addEventListener('click',()=>{if(!state.parsed){alert('Importá category_game.xml primero.');return}if(state.key.length<4){alert('El ID debe tener entre 4 y 9 caracteres.');return}step(2)});
 $('next3').addEventListener('click',()=>{if(!state.categories.length){alert('Creá al menos una categoría.');return}if(!state.items.length&&!confirm('La tienda no tiene elementos. ¿Exportar igual?'))return;step(3)});
 $('back1').addEventListener('click',()=>step(1));$('back2').addEventListener('click',()=>step(2));
 $('catXmlBtn').addEventListener('click',()=>{try{download('category_game.xml',patchCategoryXml(),'application/xml')}catch(e){alert(e.message)}});
 $('storeXmlBtn').addEventListener('click',()=>download('store.xml',makeStoreXml(),'application/xml'));
-$('zipBtn').addEventListener('click',async()=>{let b=$('zipBtn');if(!window.JSZip){$('exportStatus').textContent='No se pudo cargar JSZip. Probá recargar la página.';return}b.disabled=true;b.textContent='Preparando…';try{let z=new JSZip();z.file('category_game.xml',patchCategoryXml());z.file('backup/category_game.original.xml',state.originalXml);z.file('dev_hdd0/game/'+state.key+'/USRDIR/store.xml',makeStoreXml());if(state.logo)addImage(z,'dev_hdd0/game/'+state.key+'/USRDIR/logo.'+ext(state.logoType),state.logo);state.categories.forEach(c=>addImage(z,'dev_hdd0/game/'+state.key+'/USRDIR/icons/category_'+c.id+'.'+ext(c.imageType),c.image));state.items.forEach(i=>{if(i.image)addImage(z,'dev_hdd0/game/'+state.key+'/USRDIR/icons/item_'+i.id+'.'+ext(i.imageType),i.image)});z.file('catalog.json',JSON.stringify({name:state.name,key:state.key,categories:state.categories.map(c=>({id:c.id,name:c.name,parentId:c.parentId})),items:state.items.map(i=>({id:i.id,name:i.name,type:i.type,url:i.url,contentId:i.contentId,categoryId:i.categoryId}))},null,2));z.file('INSTALL.txt',makeInstall());let blob=await z.generateAsync({type:'blob'}),u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download='PS3-STORE-MAKER.zip';a.click();setTimeout(()=>URL.revokeObjectURL(u),1500);$('exportStatus').textContent='ZIP generado. Revisá INSTALL.txt y probá la estructura antes de instalarla.'}catch(e){$('exportStatus').textContent='Error al generar ZIP: '+e.message}finally{b.disabled=false;b.textContent='↓ Descargar tienda (.ZIP)'}});
+$('zipBtn').addEventListener('click',async()=>{let b=$('zipBtn');if(!window.JSZip){$('exportStatus').textContent='No se pudo cargar JSZip. Probá recargar la página.';return}b.disabled=true;b.textContent='Preparando…';try{let z=new JSZip();z.file('category_game.xml',patchCategoryXml());z.file('backup/category_game.original.xml',state.originalXml);let payload='store-payload/dev_hdd0/game/'+state.key+'/USRDIR/';z.file(payload+'store.xml',makeStoreXml());if(state.logo)addImage(z,payload+'logo.'+ext(state.logoType),state.logo);state.categories.forEach(c=>addImage(z,payload+'icons/category_'+c.id+'.'+ext(c.imageType),c.image));state.items.forEach(i=>{if(i.image)addImage(z,payload+'icons/item_'+i.id+'.'+ext(i.imageType),i.image)});z.file('Build-PKG.ps1',makeBuildScript());z.file('catalog.json',JSON.stringify({name:state.name,key:state.key,categories:state.categories.map(c=>({id:c.id,name:c.name,parentId:c.parentId})),items:state.items.map(i=>({id:i.id,name:i.name,type:i.type,url:i.url,contentId:i.contentId,categoryId:i.categoryId}))},null,2));z.file('INSTALL.txt',makeInstall());let blob=await z.generateAsync({type:'blob'}),u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download='PS3-STORE-MAKER.zip';a.click();setTimeout(()=>URL.revokeObjectURL(u),1500);$('exportStatus').textContent='ZIP generado con payload y Build-PKG.ps1. Extraelo, agregá PkgMaker.exe y ejecutá el script para crear el PKG real.'}catch(e){$('exportStatus').textContent='Error al generar ZIP: '+e.message}finally{b.disabled=false;b.textContent='↓ Descargar tienda (.ZIP)'}});
 document.querySelectorAll('.step').forEach(b=>b.addEventListener('click',()=>{let n=Number(b.dataset.step);if(n===1||n===2&&state.parsed||n===3&&state.parsed)step(n)}));
 try{let d=JSON.parse(localStorage.getItem('ps3smaker-v3')||'null');if(d&&Array.isArray(d.categories)&&Array.isArray(d.items)){Object.assign(state,d);$('storeName').value=state.name;$('storeKey').value=state.key;if(state.parsed){$('next2').disabled=false;$('xmlStatus').className='notice good';$('xmlStatus').textContent='Se recuperó el proyecto y el XML importado de este navegador.'}}}catch{}
 renderCategories();updatePreview();$('contentIdField').classList.toggle('hidden',$('itemType').value!=='pkg');
