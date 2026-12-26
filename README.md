@@ -1,35 +1,43 @@
 # PS3 STORE MAKER
 
-Creador web de tiendas personalizadas inspirado en la organización visual de las tiendas de PS3.
+Generador de menús tipo Store para el XMB de PlayStation 3, basado en archivos **XMBML/XML**.
 
-## Usar online
+## Abrir desde GitHub Pages
 
 1. Abrí **Settings → Pages** en este repositorio.
-2. En **Build and deployment**, elegí **Deploy from a branch**.
-3. Seleccioná la rama **main** y la carpeta **/ (root)**.
-4. Guardá los cambios. GitHub Pages publicará el editor.
+2. En **Build and deployment**, seleccioná **Deploy from a branch**.
+3. Elegí la rama **main** y la carpeta **/ (root)**.
+4. Guardá. GitHub publicará el sitio en:
 
-## Usar en tu PC
+   https://lucasameri2508-byte.github.io/PS3-STORE-MAKER/
 
-Descargá o cloná el repositorio y abrí `index.html` con un navegador moderno. No necesita instalar programas ni servidor.
+El editor está en `index.html` y funciona desde el navegador. No requiere instalar programas.
 
-## Funciones
+## Flujo de uso
 
-- Crear, eliminar y ordenar categorías.
-- Agregar y editar juegos, aplicaciones, homebrews, temas y otros elementos.
-- Configurar por separado un enlace informativo y un enlace de descarga directa.
-- Usar una imagen por URL o subir una imagen local (PNG, JPG, WEBP o GIF, hasta 2 MB).
-- Mostrar una portada cuadrada predeterminada cuando un elemento no tiene imagen.
-- Personalizar el nombre y el color de la tienda.
-- Vista previa filtrada por categorías.
-- Guardado automático en el navegador.
-- Exportar e importar el catálogo como JSON.
-- Generar una tienda independiente en un archivo HTML.
+1. Importá tu copia de `category_game.xml`.
+2. El editor comprueba que exista `<XMBML>`, `<View id="root">` y `<Items>`.
+3. Definí el nombre de la Store y, opcionalmente, subí un logo.
+4. Creá categorías y agregá PKG indicando URL directa y Content ID.
+5. Descargá el ZIP de salida.
 
-## Datos y privacidad
+## Qué genera
 
-El catálogo se guarda en el almacenamiento local del navegador. No se envía a un servidor. Exportá el JSON para tener una copia de seguridad o mover el proyecto a otro navegador. Las imágenes subidas se guardan dentro del catálogo como datos base64, así que los JSON pueden crecer de tamaño.
+- `category_game.xml`: copia modificada con un Query que agrega la entrada de la Store.
+- `backup/category_game.original.xml`: copia del archivo que importaste.
+- `dev_hdd0/game/PS3SMKR01/USRDIR/store.xml` (la carpeta usa el identificador elegido): menú XMBML con categorías y paquetes.
+- `logo.png`, `logo.jpg` o `logo.webp` cuando se carga un logo.
+- `catalog.json`: catálogo editable.
+- `INSTALL.txt`: rutas y notas de instalación.
 
-## Importante
+La entrada del menú usa un Query XMBML que apunta al XML de la Store. Los elementos de paquetes se exportan con el mecanismo XMB `net_package_install`, los campos `pkg_src` y `pkg_src_qa`, el Content ID y, cuando está disponible, la ruta de imagen.
 
-PS3 STORE MAKER genera páginas HTML y catálogos JSON. No compila PKG ni genera por sí solo un formato de base de datos propietario de otras tiendas. Revisá los enlaces y tené permiso para distribuir cualquier archivo que agregues.
+## Cómo debe ser el enlace de descarga
+
+La URL debe responder directamente al archivo `.pkg`. Un enlace a una página de descarga, una vista previa de Drive, una página con anuncios o un formulario no es una URL directa. El Content ID debe coincidir con el del paquete real; no lo inventes.
+
+## Importante sobre el ZIP
+
+El ZIP **no es un PKG instalable**. Contiene XML y recursos que deben revisarse y colocarse en las rutas indicadas. El generador no escribe en la memoria flash, no modifica la PS3 y no compila paquetes PKG.
+
+`category_game.xml` forma parte de la configuración del XMB. Guardá una copia original y comprobá compatibilidad con firmware, HEN/CFW y tu configuración antes de reemplazarlo. No escribas directamente en `dev_flash` desde el generador.
