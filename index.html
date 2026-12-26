@@ -120,7 +120,7 @@ $('itemForm').addEventListener('submit',function(e){
  if(old){var n=data.items.findIndex(function(i){return i.id===editId;});data.items[n]=item;}else data.items.push(item);
  activeCat='all';save();resetForm();render();
 });
-$('itemImageFile').addEventListener('change',function(e){var f=e.target.files&&e.target.files[0];if(!f)return;if(!/^image\\/(png|jpeg|webp|gif)$/.test(f.type)){alert('Elegí una imagen PNG, JPG, WEBP o GIF.');e.target.value='';return;}if(f.size>2*1024*1024){alert('La imagen debe pesar menos de 2 MB.');e.target.value='';return;}var r=new FileReader();r.onload=function(){uploadedImage=String(r.result||'');$('itemImage').value='';};r.onerror=function(){alert('No se pudo leer la imagen.');};r.readAsDataURL(f);});
+$('itemImageFile').addEventListener('change',function(e){var f=e.target.files&&e.target.files[0];if(!f)return;if(!/^image\/(png|jpeg|webp|gif)$/.test(f.type)){alert('Elegí una imagen PNG, JPG, WEBP o GIF.');e.target.value='';return;}if(f.size>2*1024*1024){alert('La imagen debe pesar menos de 2 MB.');e.target.value='';return;}var r=new FileReader();r.onload=function(){uploadedImage=String(r.result||'');$('itemImage').value='';};r.onerror=function(){alert('No se pudo leer la imagen.');};r.readAsDataURL(f);});
 $('cancelEdit').addEventListener('click',resetForm);
 $('itemList').addEventListener('click',function(e){
  var edit=e.target.closest('[data-edit]');if(edit){editItem(edit.dataset.edit);return;}
