@@ -101,7 +101,28 @@ function setStep(n){state.step=n;document.querySelectorAll('.step').forEach(func
 function persist(){try{localStorage.setItem('ps3-store-maker-xmb-draft',JSON.stringify(state));}catch(e){$('saveStatus').textContent='Guardado local lleno; descargá el ZIP para respaldar.';}}
 function restoreDraft(){try{var raw=localStorage.getItem('ps3-store-maker-xmb-draft');if(!raw)return;var d=JSON.parse(raw);if(d&&Array.isArray(d.categories)&&Array.isArray(d.packages))state=Object.assign(state,d);}catch(e){}}
 function refreshSide(){persist(); $('sideName').textContent=state.storeName||'Mi PS3 Store';$('sideMeta').textContent=state.parsed?'category_game.xml importado':'Sin importar XML';$('sideCats').textContent=state.categories.length+' categorías';$('sidePkgs').textContent=state.packages.length+' paquetes';var l=$('sideLogo');l.innerHTML=state.logoData?'<img src="'+state.logoData+'" alt="">':'PS3';$('saveStatus').textContent=state.parsed?'XML importado · '+state.categories.length+' categorías':'Guardado local en esta sesión';}
-function parseXml(xml){var parser=new DOMParser();var doc=parser.parseFromString(xml,'application/xml');if(doc.getElementsByTagName('parsererror').length)throw new Error('El archivo no parece ser un XML válido.');var root=doc.documentElement;if(!root||root.nodeName!=='XMBML')throw new Error('No encuentro la etiqueta raíz <XMBML>. Elegí el category_game.xml del XMB.');var views=Array.from(doc.getElementsByTagName('View'));var rootView=views.find(function(v){return v.getAttribute('id')==='root';});if(!rootView)throw new Error('El XML no contiene <View id="root">. No lo puedo modificar con seguridad.');var items=Array.from(rootView.children).find(function(n){return n.tagName==='Items';});if(!items)throw new Error('El View root no contiene una sección <Items>.');return {doc:doc,rootView:rootView,items:items};}
+
+/* IMPORTADOR CORREGIDO */
+function parseXml(xml){
+ // Algunos category_game.xml de PS3 contienen URLs con & sin escapar.
+ // En XML los ampersand literales deben escribirse como &amp;.
+ var source=String(xml||'').replace(
+  /&(?!#\d+;|#x[0-9a-fA-F]+;|amp;|lt;|gt;|quot;|apos;)/g,
+  '&amp;'
+ );
+ var parser=new DOMParser();
+ var doc=parser.parseFromString(source,'application/xml');
+ if(doc.getElementsByTagName('parsererror').length)throw new Error('No se pudo interpretar el XML. Revisá que sea el category_game.xml original.');
+ var root=doc.documentElement;
+ if(!root||root.nodeName!=='XMBML')throw new Error('No encuentro la etiqueta raíz <XMBML>. Elegí el category_game.xml del XMB.');
+ var views=Array.from(doc.getElementsByTagName('View'));
+ var rootView=views.find(function(v){return v.getAttribute('id')==='root';});
+ if(!rootView)throw new Error('El XML no contiene <View id="root">. No lo puedo modificar con seguridad.');
+ var items=Array.from(rootView.children).find(function(n){return n.tagName==='Items';});
+ if(!items)throw new Error('El View root no contiene una sección <Items>.');
+ return {doc:doc,rootView:rootView,items:items};
+}
+
 $('categoryFile').addEventListener('change',function(e){var f=e.target.files&&e.target.files[0];if(!f)return;if(f.size>4*1024*1024){notify('El XML supera los 4 MB. Elegí una copia más pequeña.','bad');return;}var reader=new FileReader();reader.onload=function(){try{parseXml(String(reader.result||''));state.originalXml=String(reader.result||'');state.parsed=true;$('toStep2').disabled=false;notify('¡XML importado correctamente! Se encontró XMBML y el View root. El archivo original se guardará como respaldo en el ZIP.','good');refreshSide();}catch(err){state.parsed=false;$('toStep2').disabled=true;notify(err.message,'bad');}};reader.onerror=function(){notify('No se pudo leer el archivo.','bad');};reader.readAsText(f);});
 $('storeName').addEventListener('input',function(){state.storeName=$('storeName').value;refreshSide();});
 $('storeKey').addEventListener('input',function(){var v=$('storeKey').value.toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,9);$('storeKey').value=v;state.storeKey=v;refreshSide();});
