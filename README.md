@@ -11,7 +11,7 @@ Generador de menús tipo Store para el XMB de PlayStation 3, basado en archivos 
 
    https://lucasameri2508-byte.github.io/PS3-STORE-MAKER/
 
-El editor está en `index.html` y funciona desde el navegador. No requiere instalar programas.
+El editor está en `index.html` y funciona desde el navegador. No requiere instalar programas. El borrador se guarda localmente en el navegador para recuperar el XML importado, logo, categorías y paquetes en la misma computadora.
 
 ## Flujo de uso
 
@@ -30,7 +30,7 @@ El editor está en `index.html` y funciona desde el navegador. No requiere insta
 - `catalog.json`: catálogo editable.
 - `INSTALL.txt`: rutas y notas de instalación.
 
-La entrada del menú usa un Query XMBML que apunta al XML de la Store. Los elementos de paquetes se exportan con el mecanismo XMB `net_package_install`, los campos `pkg_src` y `pkg_src_qa`, el Content ID y, cuando está disponible, la ruta de imagen.
+La entrada del menú usa un Query XMBML que apunta al XML de la Store, en `/dev_hdd0/game/<ID_ELEGIDO>/USRDIR/store.xml`. Los elementos de paquetes se exportan con el mecanismo XMB `net_package_install`, los campos `pkg_src` y `pkg_src_qa`, el Content ID y, cuando está disponible, la ruta de imagen.
 
 ## Cómo debe ser el enlace de descarga
 
