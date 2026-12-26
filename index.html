@@ -1,1 +1,142 @@
- 
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#11121a">
+<title>PS3 STORE MAKER</title>
+<style>
+:root{color-scheme:dark;--bg:#0b0c12;--panel:#151724;--panel2:#1c2030;--line:#2c3043;--text:#f4f5fb;--muted:#a0a7bc;--accent:#a66bff;--cyan:#55d7e8;--danger:#ff667f;font-family:Inter,Segoe UI,Arial,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(850px 430px at 90% -10%,#30204d 0,transparent 60%),var(--bg);color:var(--text);min-height:100vh}button,input,textarea,select{font:inherit}button{cursor:pointer;border:1px solid var(--line);border-radius:10px;background:var(--panel2);color:var(--text);padding:10px 13px}button:hover{border-color:var(--accent)}button:disabled{opacity:.35;cursor:not-allowed}.primary{background:linear-gradient(135deg,var(--accent),#7451d7);border:0;font-weight:800}.danger{color:#ff8c9e}.small{padding:6px 9px;font-size:12px}.top{position:sticky;top:0;z-index:4;background:#10111bea;border-bottom:1px solid var(--line);backdrop-filter:blur(12px);padding:13px clamp(14px,3vw,36px);display:flex;align-items:center;justify-content:space-between;gap:15px}.brand{display:flex;align-items:center;gap:12px}.logo{width:43px;height:43px;border-radius:13px;display:grid;place-items:center;background:linear-gradient(140deg,var(--accent),var(--cyan));font-weight:1000;color:#10111a}.brand b{display:block;letter-spacing:1.2px;font-size:14px}.brand small{color:var(--muted);font-size:11px}.actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.shell{max-width:1500px;margin:auto;padding:22px clamp(12px,2.5vw,34px);display:grid;grid-template-columns:270px minmax(0,1fr);gap:18px}.panel,.sidebar{background:linear-gradient(180deg,#171925,#12141e);border:1px solid var(--line);border-radius:16px;box-shadow:0 14px 35px #0002}.sidebar{padding:16px;height:max-content;position:sticky;top:82px}.main{display:grid;gap:15px;min-width:0;align-content:start}.panel{padding:19px}.eyebrow{font-size:10px;text-transform:uppercase;letter-spacing:1.5px;color:var(--muted);font-weight:800}.heading{display:flex;align-items:center;justify-content:space-between;gap:10px}.heading h2,.panel h2{font-size:17px;margin:5px 0}.sub,.hint{font-size:11px;color:var(--muted);line-height:1.5}.catlist{display:grid;gap:7px;margin:14px 0}.catrow{display:flex;gap:5px}.catpick{flex:1;text-align:left;display:flex;justify-content:space-between;gap:8px;min-width:0}.catpick.active{background:#36284e;border-color:var(--accent)}.count{font-size:10px;color:var(--muted)}.catform{display:flex;gap:6px}.catform input{min-width:0;flex:1}.field{display:grid;gap:6px;min-width:0}.field label{font-size:11px;color:#c6cada;font-weight:700}.field input,.field textarea,.field select,.catform input,.search{width:100%;background:#0d0f17;border:1px solid var(--line);border-radius:9px;padding:10px 11px;color:var(--text)}.field textarea{min-height:72px;resize:vertical}.settings{display:grid;grid-template-columns:1fr 180px;gap:12px;margin-top:14px}.formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:15px}.span2{grid-column:1/-1}.colorline{display:flex;align-items:center;gap:9px;background:#0d0f17;border:1px solid var(--line);padding:4px 9px;border-radius:9px}.colorline input{width:38px;height:29px;padding:0;border:0;background:none}.tabs{display:flex;gap:8px}.tab{border-radius:30px;color:var(--muted)}.tab.active{background:#302345;color:white;border-color:var(--accent)}.formactions{display:flex;gap:8px;flex-wrap:wrap;margin-top:13px}.itemlist{display:grid;gap:8px;margin-top:14px}.itemrow{display:grid;grid-template-columns:55px minmax(0,1fr) auto;align-items:center;gap:11px;padding:9px;background:#1a1d2a;border:1px solid var(--line);border-radius:12px}.thumb{width:55px;height:55px;overflow:hidden;border-radius:9px;background:#27243b}.thumb img{width:100%;height:100%;object-fit:cover}.fallback{width:100%;height:100%;display:grid;place-items:center;background:linear-gradient(145deg,#50356f,#155e6b);font-weight:900;letter-spacing:1px}.itemname{font-size:13px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.itemmeta{font-size:10px;color:var(--muted);margin-top:4px}.itembtns{display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end}.empty{padding:26px;text-align:center;border:1px dashed #41465b;border-radius:12px;color:var(--muted);font-size:13px}.preview{background:#0e1018;border:1px solid var(--line);border-radius:13px;padding:16px;margin-top:12px}.storehead{display:flex;align-items:center;gap:12px;padding-bottom:15px;border-bottom:1px solid var(--line)}.storelogo{width:48px;height:48px;border-radius:13px;display:grid;place-items:center;background:var(--accent);color:#111;font-weight:1000}.storehead h2{font-size:20px;margin:0}.storehead p{font-size:11px;color:var(--muted);margin:4px 0 0}.catpills{display:flex;gap:7px;flex-wrap:wrap;padding:14px 0}.catpills button{border-radius:25px;font-size:11px;padding:8px 12px}.catpills button.active{background:var(--accent);color:#101116;border-color:transparent;font-weight:800}.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(165px,1fr));gap:12px}.card{background:#191c29;border:1px solid var(--line);border-radius:12px;overflow:hidden;min-width:0}.cover{aspect-ratio:1;background:#29243b}.cover img{width:100%;height:100%;object-fit:cover;display:block}.cardbody{padding:10px}.tag{display:inline-block;font-size:9px;color:var(--cyan);background:#1c3038;border-radius:20px;padding:4px 7px}.card h3{font-size:13px;margin:8px 0 5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.card p{font-size:11px;line-height:1.4;color:var(--muted);min-height:30px;margin:0 0 9px}.cardlinks{display:flex;gap:6px}.cardlinks a{flex:1;text-align:center;text-decoration:none;color:white;background:#292c40;border:1px solid #393d56;border-radius:8px;padding:8px 4px;font-size:10px;font-weight:800}.cardlinks a.dl{background:var(--accent);color:#111;border-color:transparent}.note{border:1px solid #46506b;background:#171d2b;border-radius:10px;padding:10px 12px;color:#c1c8dc;font-size:11px;line-height:1.5;margin-top:12px}.hidden{display:none!important}.footer{text-align:center;color:#777e92;font-size:10px;padding:8px 0 22px}
+@media(max-width:850px){.shell{grid-template-columns:1fr}.sidebar{position:static}.catlist{grid-template-columns:repeat(auto-fill,minmax(170px,1fr))}}
+@media(max-width:560px){.top{align-items:flex-start;display:grid}.shell{padding:12px}.panel{padding:14px}.settings,.formgrid{grid-template-columns:1fr}.span2{grid-column:auto}.itemrow{grid-template-columns:45px minmax(0,1fr)}.thumb{width:45px;height:45px}.itembtns{grid-column:1/-1;justify-content:flex-start}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand"><div class="logo">PS3</div><div><b>PS3 STORE MAKER</b><small>CREÁ TIENDAS A TU MANERA</small></div></div>
+  <div class="actions"><span id="saveState" class="hint">● Guardado local</span><button id="importBtn">Importar JSON</button><button id="exportBtn">Exportar JSON</button><button class="primary" id="buildBtn">Generar tienda HTML ↗</button><input id="importFile" type="file" accept=".json,application/json" hidden></div>
+</header>
+<div class="shell">
+  <aside class="sidebar">
+    <div class="heading"><div><div class="eyebrow">Organización</div><h2>Categorías</h2></div><span class="count" id="catTotal"></span></div>
+    <div id="catList" class="catlist"></div>
+    <div class="catform"><input id="newCat" maxlength="40" placeholder="Nueva categoría"><button class="primary" id="addCat">+</button></div>
+    <p class="hint">Agregá categorías y movelas para elegir el orden en que aparecerán en tu tienda.</p>
+  </aside>
+  <main class="main">
+    <div class="tabs"><button class="tab active" data-tab="editor">Editor</button><button class="tab" data-tab="preview">Vista previa</button></div>
+    <section id="editor">
+      <div class="panel">
+        <div class="eyebrow">Personalización</div><h2>Tu tienda</h2><p class="sub">Elegí el nombre y el color principal.</p>
+        <div class="settings"><div class="field"><label for="storeName">Nombre de la tienda</label><input id="storeName" maxlength="55" value="Mi PS3 Store"></div><div class="field"><label for="storeColor">Color principal</label><div class="colorline"><input id="storeColor" type="color" value="#a66bff"><span id="colorValue">#a66bff</span></div></div></div>
+      </div>
+      <div class="panel" id="formPanel">
+        <div class="eyebrow" id="formEyebrow">Nuevo contenido</div><h2 id="formTitle">Agregar un elemento</h2><p class="sub">Juegos, homebrews, aplicaciones, temas, vídeos y más.</p>
+        <form id="itemForm">
+          <div class="formgrid">
+            <div class="field"><label for="itemName">Nombre *</label><input id="itemName" maxlength="70" required placeholder="Ej. multiMAN"></div>
+            <div class="field"><label for="itemCategory">Categoría</label><select id="itemCategory"></select></div>
+            <div class="field span2"><label for="itemDescription">Descripción</label><textarea id="itemDescription" maxlength="220" placeholder="Contá brevemente qué es..."></textarea></div>
+            <div class="field"><label for="itemLink">Link / Más información</label><input id="itemLink" type="url" placeholder="https://..."></div>
+            <div class="field"><label for="itemDownload">Descarga directa</label><input id="itemDownload" type="url" placeholder="https://...archivo.pkg"></div>
+            <div class="field span2"><label for="itemImage">Imagen por URL</label><input id="itemImage" type="url" placeholder="https://.../portada.jpg"></div>
+            <div class="field span2"><label for="itemImageFile">O subir una imagen desde tu PC</label><input id="itemImageFile" type="file" accept="image/png,image/jpeg,image/webp,image/gif"><span class="hint">Máximo 2 MB. Sin imagen se muestra una portada cuadrada predeterminada.</span></div>
+          </div>
+          <div class="formactions"><button class="primary" type="submit" id="saveItem">＋ Agregar elemento</button><button type="button" id="cancelEdit" class="hidden">Cancelar edición</button></div>
+        </form>
+      </div>
+      <div class="panel">
+        <div class="heading"><div><div class="eyebrow">Contenido</div><h2>Elementos de la tienda</h2><p class="sub" id="itemCount">0 elementos</p></div><button class="small" id="showAll">Ver todos</button></div>
+        <div id="itemList" class="itemlist"></div>
+      </div>
+    </section>
+    <section id="preview" class="hidden">
+      <div class="panel"><div class="eyebrow">Así se verá</div><h2>Vista previa de tu tienda</h2><p class="sub">Probá las categorías y los enlaces antes de exportar.</p><div id="storePreview" class="preview"></div><div class="note">La tienda exportada es un archivo HTML independiente. También podés guardar el catálogo JSON para editarlo más adelante.</div></div>
+    </section>
+  </main>
+</div>
+<div class="footer">PS3 STORE MAKER · Tus cambios se guardan en este navegador</div>
+<script>
+(function(){
+'use strict';
+var KEY='ps3-store-maker-v1';
+var $=function(id){return document.getElementById(id);};
+var uid=function(){return 'id-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,8);};
+var starter=function(){return {version:1,name:'Mi PS3 Store',color:'#a66bff',categories:[{id:uid(),name:'Juegos'},{id:uid(),name:'Homebrew'},{id:uid(),name:'Aplicaciones'}],items:[]};};
+var data=load();var activeCat='all';var previewCat='all';var editId=null;var uploadedImage='';
+function normalize(o){return {version:1,name:String(o.name||'Mi PS3 Store').slice(0,55),color:/^#[0-9a-f]{6}$/i.test(o.color)?o.color:'#a66bff',categories:o.categories.map(function(c){return {id:String(c.id||uid()),name:String(c.name||'Categoría').slice(0,40)};}),items:o.items.map(function(i){return {id:String(i.id||uid()),name:String(i.name||'Sin nombre').slice(0,70),description:String(i.description||'').slice(0,220),categoryId:String(i.categoryId||''),link:String(i.link||''),download:String(i.download||''),image:String(i.image||'')};})};}
+function load(){try{var raw=localStorage.getItem(KEY);if(!raw)return starter();var o=JSON.parse(raw);if(!o||!Array.isArray(o.categories)||!Array.isArray(o.items))return starter();return normalize(o);}catch(e){return starter();}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(data));$('saveState').textContent='● Guardado local';}catch(e){$('saveState').textContent='No se pudo guardar (espacio del navegador)';}}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function safeUrl(v){try{var u=new URL(String(v||'').trim(),location.href);return ['http:','https:'].indexOf(u.protocol)>=0?u.href:'';}catch(e){return '';}}
+function safeImage(v){var s=String(v||'').trim();if(/^data:image\/(png|jpeg|webp|gif);base64,/i.test(s))return s;return safeUrl(s);}
+function catName(id){var c=data.categories.find(function(x){return x.id===id;});return c?c.name:'Sin categoría';}
+function fallback(){return '<div class="fallback">PS3</div>';}
+function imageMarkup(src){var u=safeImage(src);return u?'<img src="'+esc(u)+'" alt="" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement(\'div\'),{className:\'fallback\',textContent:\'PS3\'}))">':fallback();}
+function renderCategories(){
+ var list=$('catList');list.innerHTML='';
+ var all=document.createElement('div');all.className='catrow';all.innerHTML='<button class="catpick '+(activeCat==='all'?'active':'')+'" data-cat="all"><span>Todas</span><span class="count">'+data.items.length+'</span></button>';list.appendChild(all);
+ data.categories.forEach(function(c,n){var count=data.items.filter(function(i){return i.categoryId===c.id;}).length;var row=document.createElement('div');row.className='catrow';row.innerHTML='<button class="catpick '+(activeCat===c.id?'active':'')+'" data-cat="'+esc(c.id)+'"><span>'+esc(c.name)+'</span><span class="count">'+count+'</span></button><button class="small" data-cmove="up" data-id="'+esc(c.id)+'" '+(n===0?'disabled':'')+'>↑</button><button class="small" data-cmove="down" data-id="'+esc(c.id)+'" '+(n===data.categories.length-1?'disabled':'')+'>↓</button><button class="small danger" data-cdelete="'+esc(c.id)+'" title="Eliminar categoría">×</button>';list.appendChild(row);});
+ $('catTotal').textContent=data.categories.length+' total';
+ var select=$('itemCategory');var old=select.value;select.innerHTML='<option value="">Sin categoría</option>'+data.categories.map(function(c){return '<option value="'+esc(c.id)+'">'+esc(c.name)+'</option>';}).join('');if(data.categories.some(function(c){return c.id===old;}))select.value=old;
+}
+function renderItems(){
+ var q=($('searchItems')?$('searchItems').value:'').toLowerCase();var arr=data.items.filter(function(i){return (activeCat==='all'||i.categoryId===activeCat)&&(!q||(i.name+' '+i.description+' '+catName(i.categoryId)).toLowerCase().indexOf(q)>=0);});
+ $('itemCount').textContent=arr.length+' de '+data.items.length+' elementos';var host=$('itemList');
+ if(!arr.length){host.innerHTML='<div class="empty">Todavía no hay elementos acá. Agregá uno con el formulario de arriba.</div>';return;}
+ host.innerHTML=arr.map(function(i){return '<article class="itemrow"><div class="thumb">'+imageMarkup(i.image)+'</div><div><div class="itemname">'+esc(i.name)+'</div><div class="itemmeta">'+esc(catName(i.categoryId))+' · '+(i.download?'Descarga disponible':'Sin descarga')+'</div></div><div class="itembtns"><button class="small" data-edit="'+esc(i.id)+'">Editar</button><button class="small" data-imove="up" data-id="'+esc(i.id)+'">↑</button><button class="small" data-imove="down" data-id="'+esc(i.id)+'">↓</button><button class="small danger" data-delete="'+esc(i.id)+'">Eliminar</button></div></article>';}).join('');
+}
+function card(i){var link=safeUrl(i.link),dl=safeUrl(i.download),image=safeImage(i.image);return '<article class="card"><div class="cover">'+(image?'<img src="'+esc(image)+'" alt="'+esc(i.name)+'" loading="lazy" onerror="this.parentNode.innerHTML=\'<div class=fallback>PS3</div>\'">':'<div class="fallback">PS3</div>')+'</div><div class="cardbody"><span class="tag">'+esc(catName(i.categoryId))+'</span><h3>'+esc(i.name)+'</h3><p>'+esc(i.description||'Sin descripción.')+'</p><div class="cardlinks">'+(link?'<a href="'+esc(link)+'" target="_blank" rel="noopener">ABRIR</a>':'')+(dl?'<a class="dl" href="'+esc(dl)+'" target="_blank" rel="noopener">DESCARGAR</a>':'')+'</div></div></article>';}
+function renderPreview(){
+ var host=$('storePreview');host.innerHTML='<div class="storehead"><div class="storelogo">PS3</div><div><h2>'+esc(data.name||'Mi PS3 Store')+'</h2><p>Tu contenido, organizado a tu manera.</p></div></div><div class="catpills"><button data-pcat="all" class="'+(previewCat==='all'?'active':'')+'">Todos</button>'+data.categories.map(function(c){return '<button data-pcat="'+esc(c.id)+'" class="'+(previewCat===c.id?'active':'')+'">'+esc(c.name)+'</button>';}).join('')+'</div><div class="cards">'+(data.items.filter(function(i){return previewCat==='all'||i.categoryId===previewCat;}).map(card).join('')||'<div class="empty">No hay elementos para mostrar.</div>')+'</div>';
+ host.querySelector('.storelogo').style.background=data.color;host.querySelectorAll('.catpills button.active').forEach(function(b){b.style.background=data.color;});
+}
+function render(){document.documentElement.style.setProperty('--accent',data.color);$('storeName').value=data.name;$('storeColor').value=data.color;$('colorValue').textContent=data.color;renderCategories();renderItems();renderPreview();}
+function resetForm(){editId=null;uploadedImage='';$('itemForm').reset();$('itemImageFile').value='';$('formEyebrow').textContent='Nuevo contenido';$('formTitle').textContent='Agregar un elemento';$('saveItem').textContent='＋ Agregar elemento';$('cancelEdit').classList.add('hidden');}
+function editItem(id){var i=data.items.find(function(x){return x.id===id;});if(!i)return;editId=id;uploadedImage='';$('itemName').value=i.name;$('itemDescription').value=i.description;$('itemCategory').value=i.categoryId;$('itemLink').value=i.link;$('itemDownload').value=i.download;$('itemImage').value=i.image.indexOf('data:')===0?'':i.image;$('formEyebrow').textContent='Editar contenido';$('formTitle').textContent='Modificar elemento';$('saveItem').textContent='Guardar cambios';$('cancelEdit').classList.remove('hidden');$('formPanel').scrollIntoView({behavior:'smooth',block:'start'});}
+function downloadFile(name,content,type){var blob=new Blob([content],{type:type});var u=URL.createObjectURL(blob);var a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u);},1500);}
+function exportJSON(){downloadFile('ps3-store-catalog.json',JSON.stringify(data,null,2),'application/json;charset=utf-8');}
+function generateStore(){
+ var payload=JSON.stringify(data).replace(/</g,'\\u003c');
+ var page='<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+esc(data.name)+'</title><style>*{box-sizing:border-box}body{margin:0;padding:22px;background:#0c0d13;color:#f5f5fa;font:15px Arial}header{display:flex;align-items:center;gap:14px;border-bottom:1px solid #303344;padding:10px 0 18px}.logo{width:48px;height:48px;border-radius:13px;background:'+data.color+';color:#111;display:grid;place-items:center;font-weight:900}h1{font-size:22px;margin:0}header p{font-size:12px;color:#aab0c3;margin:5px 0 0}.cats{display:flex;flex-wrap:wrap;gap:8px;padding:18px 0}.cats button{border:1px solid #393d51;background:#1a1c28;color:#fff;border-radius:30px;padding:9px 13px}.cats button.active{background:'+data.color+';color:#111;border-color:transparent;font-weight:bold}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(165px,1fr));gap:14px}.card{background:#191b27;border:1px solid #303344;border-radius:13px;overflow:hidden}.cover{aspect-ratio:1;background:linear-gradient(145deg,#49356f,#155b68)}.cover img{width:100%;height:100%;object-fit:cover}.body{padding:11px}.tag{display:inline-block;background:#20333a;color:#72dce9;border-radius:20px;padding:4px 8px;font-size:10px}.body h2{font-size:14px;margin:9px 0 5px}.body p{font-size:12px;line-height:1.4;color:#aeb4c7;min-height:32px}.links{display:flex;gap:6px}.links a{flex:1;text-align:center;text-decoration:none;color:#fff;background:#292c40;border-radius:8px;padding:9px 4px;font-size:10px;font-weight:bold}.links a.dl{background:'+data.color+';color:#111}.empty{color:#aab0c3;padding:30px;text-align:center;border:1px dashed #42465c;border-radius:12px}@media(max-width:480px){body{padding:13px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}</style></head><body><header><div class="logo">PS3</div><div><h1>'+esc(data.name)+'</h1><p>Catálogo de contenido</p></div></header><nav class="cats" id="cats"></nav><main class="grid" id="grid"></main><script type="application/json" id="catalog">'+payload+'</scr'+'ipt><scr'+'ipt>(function(){var D=JSON.parse(document.getElementById("catalog").textContent),active="all";function e(s){return String(s==null?"":s).replace(/[&<>"\\x27]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;","\\"":"&quot;","\\x27":"&#39;"}[c]})}function u(s){try{var x=new URL(s);return x.protocol==="http:"||x.protocol==="https:"?x.href:""}catch(z){return ""}}function draw(){document.getElementById("cats").innerHTML=\'<button data-c="all" class="\'+(active==="all"?"active":"")+\'">Todos</button>\'+D.categories.map(function(c){return \'<button data-c="\'+e(c.id)+\'" class="\'+(active===c.id?"active":"")+\'">\'+e(c.name)+\'</button>\'}).join("");var a=D.items.filter(function(i){return active==="all"||i.categoryId===active});document.getElementById("grid").innerHTML=a.length?a.map(function(i){var im=/^data:image\\/(png|jpeg|webp|gif);base64,/i.test(i.image||"")?i.image:u(i.image),l=u(i.link),d=u(i.download);return \'<article class="card"><div class="cover">\'+(im?\'<img src="\'+e(im)+\'" alt="">\':\'<div style="height:100%;display:grid;place-items:center">PS3</div>\')+\'</div><div class="body"><span class="tag">\'+e((D.categories.find(function(c){return c.id===i.categoryId})||{}).name||"Sin categoría")+\'</span><h2>\'+e(i.name)+\'</h2><p>\'+e(i.description||"Sin descripción.")+\'</p><div class="links">\'+(l?\'<a href="\'+e(l)+\'" target="_blank" rel="noopener">ABRIR</a>\':"")+(d?\'<a class="dl" href="\'+e(d)+\'" target="_blank" rel="noopener">DESCARGAR</a>\':"")+\'</div></div></article>\'}).join(""):\'<div class="empty">No hay contenido en esta categoría.</div>\'}document.getElementById("cats").addEventListener("click",function(ev){var b=ev.target.closest("button[data-c]");if(b){active=b.dataset.c;draw()}});draw()})();</scr'+'ipt></body></html>';
+ downloadFile('mi-ps3-store.html',page,'text/html;charset=utf-8');
+}
+$('addCat').addEventListener('click',function(){var name=$('newCat').value.trim();if(!name)return;if(data.categories.some(function(c){return c.name.toLowerCase()===name.toLowerCase();})){alert('Ya existe una categoría con ese nombre.');return;}var c={id:uid(),name:name};data.categories.push(c);$('newCat').value='';activeCat=c.id;save();render();});
+$('newCat').addEventListener('keydown',function(e){if(e.key==='Enter')$('addCat').click();});
+$('catList').addEventListener('click',function(e){
+ var pick=e.target.closest('[data-cat]');if(pick){activeCat=pick.dataset.cat;renderCategories();renderItems();return;}
+ var del=e.target.closest('[data-cdelete]');if(del){var id=del.dataset.cdelete,c=data.categories.find(function(x){return x.id===id;});if(c&&confirm('Eliminar la categoría "'+c.name+'"? Los elementos pasarán a "Sin categoría".')){data.categories=data.categories.filter(function(x){return x.id!==id;});data.items.forEach(function(i){if(i.categoryId===id)i.categoryId='';});if(activeCat===id)activeCat='all';save();render();}return;}
+ var move=e.target.closest('[data-cmove]');if(move){var n=data.categories.findIndex(function(x){return x.id===move.dataset.id;}),t=move.dataset.cmove==='up'?n-1:n+1;if(t<0||t>=data.categories.length)return;var tmp=data.categories[n];data.categories[n]=data.categories[t];data.categories[t]=tmp;save();render();}
+});
+$('itemForm').addEventListener('submit',function(e){
+ e.preventDefault();var name=$('itemName').value.trim();if(!name)return;
+ var old=editId?data.items.find(function(i){return i.id===editId;}):null;
+ var image=uploadedImage||$('itemImage').value.trim()||(old?old.image:'');
+ var item={id:editId||uid(),name:name,description:$('itemDescription').value.trim(),categoryId:$('itemCategory').value,link:$('itemLink').value.trim(),download:$('itemDownload').value.trim(),image:image};
+ if(item.link&&!safeUrl(item.link)){alert('El link debe comenzar con http:// o https://');return;}
+ if(item.download&&!safeUrl(item.download)){alert('La descarga debe comenzar con http:// o https://');return;}
+ if(image&&!safeImage(image)){alert('La imagen debe ser una URL http:// o https:// válida.');return;}
+ if(old){var n=data.items.findIndex(function(i){return i.id===editId;});data.items[n]=item;}else data.items.push(item);
+ activeCat='all';save();resetForm();render();
+});
+$('itemImageFile').addEventListener('change',function(e){var f=e.target.files&&e.target.files[0];if(!f)return;if(!/^image\\/(png|jpeg|webp|gif)$/.test(f.type)){alert('Elegí una imagen PNG, JPG, WEBP o GIF.');e.target.value='';return;}if(f.size>2*1024*1024){alert('La imagen debe pesar menos de 2 MB.');e.target.value='';return;}var r=new FileReader();r.onload=function(){uploadedImage=String(r.result||'');$('itemImage').value='';};r.onerror=function(){alert('No se pudo leer la imagen.');};r.readAsDataURL(f);});
+$('cancelEdit').addEventListener('click',resetForm);
+$('itemList').addEventListener('click',function(e){
+ var edit=e.target.closest('[data-edit]');if(edit){editItem(edit.dataset.edit);return;}
+ var del=e.target.closest('[data-delete]');if(del){var it=data.items.find(function(i){return i.id===del.dataset.delete;});if(it&&confirm('Eliminar "'+it.name+'"?')){data.items=data.items.filter(function(i){return i.id!==it.id;});save();render();}return;}
+ var move=e.target.closest('[data-imove]');if(move){var n=data.items.findIndex(function(i){return i.id===move.dataset.id;}),t=move.dataset.imove==='up'?n-1:n+1;if(t<0||t>=data.items.length)return;var tmp=data.items[n];data.items[n]=data.items[t];data.items[t]=tmp;save();renderItems();}
+});
+$('storeName').addEventListener('input',function(e){data.name=e.target.value;save();renderPreview();});
+$('storeColor').addEventListener('input',function(e){data.color=e.target.value;$('colorValue').textContent=data.color;document.documentElement.style.setProperty('--accent',data.color);save();renderPreview();});
+$('showAll').addEventListener('click',function(){activeCat='all';renderCategories();renderItems();});
+$('exportBtn').addEventListener('click',exportJSON);$('buildBtn').addEventListener('click',generateStore);
+$('importBtn').addEventListener('click',function(){$('importFile').click();});
+$('importFile').addEventListener('change',function(e){var f=e.target.files&&e.target.files[0];if(!f)return;var r=new FileReader();r.onload=function(){try{var o=JSON.parse(String(r.result));if(!o||!Array.isArray(o.categories)||!Array.isArray(o.items))throw new Error('bad');data=normalize(o);activeCat='all';previewCat='all';save();resetForm();render();alert('Catálogo importado correctamente.');}catch(z){alert('El archivo no parece ser un catálogo JSON válido.');}e.target.value='';};r.readAsText(f);});
+document.querySelectorAll('[data-tab]').forEach(function(b){b.addEventListener('click',function(){document.querySelectorAll('[data-tab]').forEach(function(x){x.classList.toggle('active',x===b);});$('editor').classList.toggle('hidden',b.dataset.tab!=='editor');$('preview').classList.toggle('hidden',b.dataset.tab!=='preview');if(b.dataset.tab==='preview')renderPreview();});});
+$('storePreview').addEventListener('click',function(e){var b=e.target.closest('[data-pcat]');if(b){previewCat=b.dataset.pcat;renderPreview();}});
+render();
+})();
+</script>
+</body>
+</html>
