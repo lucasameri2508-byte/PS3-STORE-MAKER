@@ -119,23 +119,42 @@ $('pkgList').addEventListener('click',function(e){var del=e.target.closest('[dat
 function pkgKey(p){return 'pkg_'+fileName(p.name)+'_'+p.id.replace(/[^a-z0-9]/gi,'').slice(-5);}
 function makeStoreXml(){
  var base=rootPath(),out=['<?xml version="1.0" encoding="UTF-8"?>','<XMBML version="1.0">'];
- out.push('<View id="store_root"><Attributes><Table key="store_root"><Pair key="title"><String>'+esc(state.storeName)+'</String></Pair><Pair key="info"><String>Store personalizada</String></Pair>'+(state.logoData?'<Pair key="icon"><String>'+esc(logoPath())+'</String></Pair>':'')+'</Table></Attributes><Items>');
- state.categories.forEach(function(c){var ck='cat_'+c.id;out.push('<Query class="type:x-xmb/folder-pixmap" key="'+esc(ck)+'" attr="'+esc(ck)+'" src="#'+esc(ck)+'"/>');});
- out.push('</Items></View>');
- state.categories.forEach(function(c){var ck='cat_'+c.id;out.push('<View id="'+esc(ck)+'"><Attributes><Table key="'+esc(ck)+'"><Pair key="title"><String>'+esc(c.name)+'</String></Pair><Pair key="info"><String>Contenido de '+esc(c.name)+'</String></Pair>'+(state.logoData?'<Pair key="icon"><String>'+esc(logoPath())+'</String></Pair>':'')+'</Table>');
- state.packages.filter(function(p){return p.categoryId===c.id;}).forEach(function(p){var pk=pkgKey(p),pic=safeUrl(p.image)|| (state.logoData?logoPath():'');out.push('<Table key="'+esc(pk)+'"><Pair key="title"><String>'+esc(p.name)+'</String></Pair><Pair key="info"><String>net_package_install</String></Pair><Pair key="pkg_src"><String>'+esc(p.url)+'</String></Pair><Pair key="pkg_src_qa"><String>'+esc(p.url)+'</String></Pair><Pair key="content_name"><String>msg_title</String></Pair><Pair key="content_id"><String>'+esc(p.contentId)+'</String></Pair>'+(pic?'<Pair key="prod_pict_path"><String>'+esc(pic)+'</String></Pair>':'')+(p.info?'<Pair key="description"><String>'+esc(p.info)+'</String></Pair>':'')+'</Table>');});
+ out.push('<View id="store_root"><Attributes>');
+ state.categories.forEach(function(c){var ck='cat_'+c.id;out.push('<Table key="'+esc(ck)+'"><Pair key="title"><String>'+esc(c.name)+'</String></Pair><Pair key="info"><String>Contenido de '+esc(c.name)+'</String></Pair><Pair key="icon_rsc"><String>tex_album_icon</String></Pair><Pair key="child"><String>segment</String></Pair>'+(state.logoData?'<Pair key="icon"><String>'+esc(logoPath())+'</String></Pair>':'')+'</Table>');});
  out.push('</Attributes><Items>');
- state.packages.filter(function(p){return p.categoryId===c.id;}).forEach(function(p){var pk=pkgKey(p);out.push('<Item class="type:x-xmb/xmlnpsignup" key="'+esc(pk)+'" attr="'+esc(pk)+'"/>');});
+ state.categories.forEach(function(c){var ck='cat_'+c.id;out.push('<Query class="type:x-xmb/folder-pixmap" key="'+esc(ck)+'" attr="'+esc(ck)+'" src="#'+esc(ck)+'_container"/>');});
  out.push('</Items></View>');
+ state.categories.forEach(function(c){
+  var ck='cat_'+c.id;
+  out.push('<View id="'+esc(ck)+'_container"><Items><Query class="type:x-xmb/folder-pixmap" key="'+esc(ck)+'_contents" src="#'+esc(ck)+'_items"/></Items></View>');
+  out.push('<View id="'+esc(ck)+'_items"><Attributes>');
+  state.packages.filter(function(p){return p.categoryId===c.id;}).forEach(function(p){
+   var pk=pkgKey(p),pic=safeUrl(p.image)||(state.logoData?logoPath():'');
+   out.push('<Table key="'+esc(pk)+'"><Pair key="title"><String>'+esc(p.name)+'</String></Pair><Pair key="info"><String>net_package_install</String></Pair><Pair key="pkg_src"><String>'+esc(p.url)+'</String></Pair><Pair key="pkg_src_qa"><String>'+esc(p.url)+'</String></Pair><Pair key="content_name"><String>msg_title</String></Pair><Pair key="content_id"><String>'+esc(p.contentId)+'</String></Pair>'+(pic?'<Pair key="prod_pict_path"><String>'+esc(pic)+'</String></Pair>':'')+(p.info?'<Pair key="description"><String>'+esc(p.info)+'</String></Pair>':'')+'</Table>');
+  });
+  out.push('</Attributes><Items>');
+  state.packages.filter(function(p){return p.categoryId===c.id;}).forEach(function(p){var pk=pkgKey(p);out.push('<Item class="type:x-xmb/xmlnpsignup" key="'+esc(pk)+'" attr="'+esc(pk)+'"/>');});
+  out.push('</Items></View>');
  });
  out.push('</XMBML>');return out.join('\n');
 }
 function patchCategoryXml(){
- var parsed=parseXml(state.originalXml);var doc=parsed.doc,items=parsed.items;
- Array.from(items.children).forEach(function(el){if(el.getAttribute&&el.getAttribute('key')==='ps3_store_maker_entry')el.parentNode.removeChild(el);});
+ var parsed=parseXml(state.originalXml),doc=parsed.doc,items=parsed.items,rootView=parsed.rootView;
+ var attrs=Array.from(rootView.children).find(function(n){return n.tagName==='Attributes';});
+ if(!attrs){attrs=doc.createElement('Attributes');rootView.insertBefore(attrs,items);}
+ Array.from(attrs.children).forEach(function(el){if(el.tagName==='Table'&&el.getAttribute('key')==='ps3_store_maker_entry')attrs.removeChild(el);});
+ Array.from(items.children).forEach(function(el){if(el.getAttribute&&el.getAttribute('key')==='ps3_store_maker_entry')items.removeChild(el);});
+ var table=doc.createElement('Table');table.setAttribute('key','ps3_store_maker_entry');
+ function pair(k,v){var p=doc.createElement('Pair');p.setAttribute('key',k);var str=doc.createElement('String');str.textContent=v;p.appendChild(str);table.appendChild(p);}
+ pair('title',state.storeName);
+ pair('info','Abrir '+state.storeName);
+ if(state.logoData)pair('icon',logoPath());else pair('icon_rsc','tex_album_icon');
+ pair('child','segment');
+ attrs.appendChild(table);
  var q=doc.createElement('Query');q.setAttribute('class','type:x-xmb/folder-pixmap');q.setAttribute('key','ps3_store_maker_entry');q.setAttribute('attr','ps3_store_maker_entry');q.setAttribute('src',storeUrl());
  items.insertBefore(q,items.firstChild);
- return '<?xml version="1.0" encoding="UTF-8"?>\n'+new XMLSerializer().serializeToString(doc);
+ var serialized=new XMLSerializer().serializeToString(doc).replace(/^\s*<\?xml[^?]*\?>/i,'');
+ return '<?xml version="1.0" encoding="UTF-8"?>\n'+serialized;
 }
 function renderExport(){if(!state.parsed)return;var summary='Tienda: '+state.storeName+'\nCategorías: '+state.categories.length+'\nPaquetes: '+state.packages.length+'\nEntrada XMB: '+storeUrl()+'\nArchivos: category_game.xml · store.xml · copia original · INSTALL.txt'+(state.logoData?' · logo.png':'');$('exportSummary').textContent=summary;}
 function download(name,content,mime){var blob=new Blob([content],{type:mime||'application/octet-stream'});var u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u);},1500);}
