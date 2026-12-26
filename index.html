@@ -94,7 +94,7 @@ function fileName(s){return String(s||'store').normalize('NFD').replace(/[\u0300
 function rootPath(){return '/dev_hdd0/game/'+state.storeKey+'/USRDIR/';}
 function logoFileName(){return state.logoType==='image/jpeg'?'logo.jpg':(state.logoType==='image/webp'?'logo.webp':'logo.png');}
 function logoPath(){return rootPath()+logoFileName();}
-function storeUrl(){return 'xmb://localhost'+rootPath()+'store.xml#store_root';}
+function storeUrl(){return 'xmb://localhost'+rootPath()+'store.xml#store_root_container';}
 function notify(text,kind){var e=$('xmlStatus');e.className='notice '+(kind||'');e.textContent=text;}
 function setStep(n){state.step=n;document.querySelectorAll('.step').forEach(function(b){var k=Number(b.dataset.step);b.classList.toggle('active',k===n);b.classList.toggle('done',k<n);});document.querySelectorAll('.stepview').forEach(function(v){v.classList.toggle('hidden',v.id!=='step'+n);});if(n===3)renderExport();window.scrollTo({top:0,behavior:'smooth'});}
 function persist(){try{localStorage.setItem('ps3-store-maker-xmb-draft',JSON.stringify(state));}catch(e){$('saveStatus').textContent='Guardado local lleno; descargá el ZIP para respaldar.';}}
@@ -119,7 +119,8 @@ $('pkgList').addEventListener('click',function(e){var del=e.target.closest('[dat
 function pkgKey(p){return 'pkg_'+fileName(p.name)+'_'+p.id.replace(/[^a-z0-9]/gi,'').slice(-5);}
 function makeStoreXml(){
  var base=rootPath(),out=['<?xml version="1.0" encoding="UTF-8"?>','<XMBML version="1.0">'];
- out.push('<View id="store_root"><Attributes>');
+ out.push('<View id="store_root_container"><Items><Query class="type:x-xmb/folder-pixmap" key="store_root_contents" src="#store_categories"/></Items></View>');
+ out.push('<View id="store_categories"><Attributes>');
  state.categories.forEach(function(c){var ck='cat_'+c.id;out.push('<Table key="'+esc(ck)+'"><Pair key="title"><String>'+esc(c.name)+'</String></Pair><Pair key="info"><String>Contenido de '+esc(c.name)+'</String></Pair><Pair key="icon_rsc"><String>tex_album_icon</String></Pair><Pair key="child"><String>segment</String></Pair>'+(state.logoData?'<Pair key="icon"><String>'+esc(logoPath())+'</String></Pair>':'')+'</Table>');});
  out.push('</Attributes><Items>');
  state.categories.forEach(function(c){var ck='cat_'+c.id;out.push('<Query class="type:x-xmb/folder-pixmap" key="'+esc(ck)+'" attr="'+esc(ck)+'" src="#'+esc(ck)+'_container"/>');});
