@@ -30,7 +30,7 @@ El editor está en `index.html` y funciona desde el navegador. No requiere insta
 - `catalog.json`: catálogo editable.
 - `INSTALL.txt`: rutas y notas de instalación.
 
-La entrada del menú usa un Query XMBML que apunta al XML de la Store, en `/dev_hdd0/game/<ID_ELEGIDO>/USRDIR/store.xml`. Los elementos de paquetes se exportan con el mecanismo XMB `net_package_install`, los campos `pkg_src` y `pkg_src_qa`, el Content ID y, cuando está disponible, la ruta de imagen.
+La entrada del menú usa un Query XMBML que apunta al XML de la Store, en `/dev_hdd0/game/<ID_ELEGIDO>/USRDIR/store.xml`. La estructura usa vistas contenedoras para abrir las carpetas de categorías y sus elementos. Los paquetes se exportan con el mecanismo XMB `net_package_install`, los campos `pkg_src` y `pkg_src_qa`, el Content ID y, cuando está disponible, la ruta de imagen. El link informativo opcional se exporta como una acción de módulo separada.
 
 ## Cómo debe ser el enlace de descarga
 
